@@ -145,3 +145,13 @@ def test_load_sales_data_skips_empty_values(tmp_path, monkeypatch):
 
     assert len(data) == 1
     assert data[0]["매출액"] == 1000
+
+def test_search_category_with_spaces():
+    """검색어 앞뒤 공백을 제거하고 검색하는지 검사합니다."""
+    data = [
+        {"년": 2021, "월": 1, "업종명": "음식점", "매출액": 1000},
+    ]
+
+    result = main.search_category(data, " 음식점 ")
+
+    assert result[0]["음식점"] == 1000
