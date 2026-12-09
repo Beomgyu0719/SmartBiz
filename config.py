@@ -7,7 +7,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "data" / "sales.csv"
 
 # CSV 파일 설정
-CSV_ENCODING = "utf-8-sig"
+CSV_ENCODINGS = ["utf-8-sig", "cp949"]
 
 # 데이터에 반드시 있어야 하는 열
 REQUIRED_COLUMNS = [

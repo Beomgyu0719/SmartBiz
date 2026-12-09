@@ -1,7 +1,7 @@
 ﻿import csv
 from collections import defaultdict
 
-from config import DATA_FILE, CSV_ENCODING, REQUIRED_COLUMNS, TOP_CATEGORY_COUNT
+from config import DATA_FILE, CSV_ENCODINGS, REQUIRED_COLUMNS, TOP_CATEGORY_COUNT
 
 RESULT_DIR = DATA_FILE.parent.parent / "results"
 
@@ -14,7 +14,7 @@ def load_sales_data():
 
     rows = None
 
-    for encoding in [CSV_ENCODING, "cp949"]:
+    for encoding in CSV_ENCODINGS:
         try:
             with open(DATA_FILE, "r", encoding=encoding, newline="") as file:
                 reader = csv.DictReader(file)
