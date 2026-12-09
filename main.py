@@ -43,6 +43,8 @@ def load_sales_data():
 
     for row in rows:
         try:
+            if None in row:
+                continue
             year = int(row["년"])
             month = int(row["월"])
             sales = int(row["매출액"].replace(",", "").strip())
